@@ -1,0 +1,23 @@
+{
+  "name": "hot-updater-cf-cancel-repro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate": "wrangler d1 migrations apply hu-cancel-repro-db --remote -c wrangler.cache-off.json",
+    "deploy:off": "wrangler deploy -c wrangler.cache-off.json",
+    "deploy:on": "wrangler deploy -c wrangler.cache-on.json",
+    "tail:off": "wrangler tail hu-cancel-repro-cache-off --format pretty",
+    "tail:on": "wrangler tail hu-cancel-repro-cache-on --format pretty"
+  },
+  "dependencies": {
+    "@hot-updater/cloudflare": "1.2.1",
+    "@hot-updater/server": "1.2.1",
+    "hono": "4.13.21"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}
