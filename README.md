@@ -1,6 +1,6 @@
 # hot-updater on Cloudflare Workers: one canceled request makes later requests fail
 
-Reproduction for <issue link>.
+Reproduction for https://github.com/gronxb/hot-updater/issues/2106.
 
 - The Worker is the `@hot-updater/cloudflare` Worker template, with `@hot-updater/server` 1.2.1.
   - `src/index.ts` and `migrations/` are copied from hot-updater `v1.2.1` (`plugins/cloudflare/worker`). They are the same in `v1.2.0`.
@@ -21,7 +21,7 @@ Reproduction for <issue link>.
 | `repro_cache_on.py` | During the `withSchemaFence` check | cache on, redeployed before each run | A `POST /events` that starts a new isolate's schema check |
 | `repro_remote_config.py` | During the Remote Config read | cache off | One of several concurrent `GET /remote-config` |
 
-- Each script also runs without the disconnect (`--no-drop`, or `none` for `repro_first_request.py`). That should show no failures.
+- For comparison, each script also runs without disconnecting that request (`--no-drop`, or `none` for `repro_first_request.py`). That run should show no failures.
 - One canceled request can keep an isolate failing for minutes, so redeploy before every run.
 - `scripts/summarize.py <output files>` counts the attempts, the attempts with a failure, and the failed requests by status.
 
